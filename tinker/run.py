@@ -26,14 +26,14 @@ KEY_BINDING = {                     # ability -> its Dota hotkey
 }
 AUTOKEY = {                         # autokey -> the abilities it casts while held, in casting order: each loop casts the first castable one
     "o": ["tinker_warp_grenade", "tinker_deploy_turrets", "tinker_laser", "tinker_rearm"],
-    "p": ["tinker_warp_grenade", "tinker_laser", "tinker_rearm"],
+    "p": ["tinker_warp_grenade", "tinker_deploy_turrets", "tinker_rearm"],
 }
 HERO_ONLY_KEY = "h"                 # Dota: while held, clicks and casts interact only with heroes; held with an autokey
 SLOT_KEYS = {"slot0": "1", "slot1": "2", "slot2": "3", "slot3": "z", "slot4": "x", "slot5": "6"}  # GSI inventory slot -> Dota hotkey; slot6-8 are the backpack
 REPEAT_ITEMS = {"item_blink", "item_overwhelming_blink", "item_swift_blink", "item_arcane_blink","item_cyclone", "item_wind_waker", "item_glimmer_cape"}
 EXTRA_ITEMS = {"item_sheepstick", "item_dagon", "item_dagon_2", "item_dagon_3", "item_dagon_4", "item_dagon_5", "item_ethereal_blade", "item_ghost", "item_soul_ring", "item_orchid", "item_bloodthorn"}         # pressed every loop
 assert not set(KEY_BINDING.values()) & set(SLOT_KEYS.values()), "ability and item keys overlap"
-TURRET_BEYOND = 100                  # Deploy Turrets aims this far past where Warp Flare lands its target, on the line from your hero through it
+TURRET_BEYOND = 130                  # Deploy Turrets aims this far past where Warp Flare lands its target, on the line from your hero through it
 WARP_FLARE_BASE_CAST_RANGE = 700    # the game's scripts/npc/heroes/npc_dota_hero_tinker.txt
 CAST_RANGE_BONUS = {"item_aether_lens": (225,), "item_enhancement_keen_eyed": (125, 135, 145)}    # by item_level (the game's scripts/npc/items.txt)
 CAST_RANGE_SLOTS = {*SLOT_KEYS, "neutral0", "neutral1"}     # GSI slots where they work: inventory and neutral, not the backpack
@@ -207,6 +207,8 @@ if __name__ == "__main__":
     warp_flare.on_casted = predict_warp_landing         # the flare goes off now: the prediction that counts
     warp_flare.on_casting = predict_warp_landing        # approximate: a backup for no enemy hero hovered as it goes off
     from humanmouse import HumanMouseController     # after that: pyautogui's import would set the DPI awareness first
+    import pyautogui
+    pyautogui.FAILSAFE = False                      # the cursor can sit in a screen corner (edge pan); moving from there is fine
     human_mouse = HumanMouseController(speed_factor=1000)
     memory = MemoryReader()
     projection = CameraScreenProjection(hud_surface()[0])
