@@ -64,8 +64,9 @@ class Offsets:
         # mov rdx, [local player controller]; test rdx, rdx; jz ...; mov edx, [rdx + m_hPawn]
         "local-controller": (0x48, 0x8B, 0x15, None, None, None, None,
                              0x48, 0x85, 0xD2, 0x74, None, 0x8B, 0x92, 0xA4, 0x06, 0x00, 0x00),
-        # mov edi, [hovered entity]; xor edx, edx; mov rcx, r13; call ... (a field of Dota's input object, CDOTAInput)
-        "hovered-entity": (0x8B, 0x3D, None, None, None, None, 0x33, 0xD2, 0x49, 0x8B, 0xCD, 0xE8),
+        # mov edi, [hovered entity]; xor edx, edx; mov rcx, any register; call ... (a field of Dota's input object,
+        # CDOTAInput; the register was r13 until build 7037, rbx since)
+        "hovered-entity": (0x8B, 0x3D, None, None, None, None, 0x33, 0xD2, None, 0x8B, None, 0xE8),
     }
 
     # Friendly name -> schema name: "Class" for the class's size, "Class.field" for the offset of a field in the
